@@ -1,10 +1,10 @@
 # TheCommander
 
-FET compander: compressor and downward expander with FET-style character. A uFx plugin, built as a VST3 and a standalone app with JUCE 8.
+FET compander: compressor and downward expander with FET-style character. An Umberfield plugin, built as a VST3 and a standalone app with JUCE 8.
 
 ## Presets
 The bar at the top of the window lists the factory presets and **Your presets**. **<** and **>** step through them. **Save** asks for
-a name and stores all the current settings in `Documents / uFx Presets / TheCommander` (a small `.ufxpreset` file, safe to copy to another
+a name and stores all the current settings in `Documents / Umberfield Presets / TheCommander` (a small `.ufxpreset` file, safe to copy to another
 computer); **Delete** moves one of your presets to the trash, and **Open the presets folder** shows them. The same presets appear in
 the TheCommander built into The Workshop.
 
@@ -24,12 +24,12 @@ The installer always installs the VST3, optionally the standalone app, and can p
 
 Every push builds all three on GitHub. Open the run under **Actions** and download from its artifacts:
 
-- **TheCommander-Windows** (from *Build*): run `TheCommander-Setup.exe`. The VST3 goes to `C:\Program Files\Common Files\VST3\uFx Audio`, the app to
-  `C:\Program Files\uFx Audio`, with a Desktop shortcut if you want one.
-  A copy from before the uFx Audio folder is removed. The bare VST3 is in the download too.
+- **TheCommander-Windows** (from *Build*): run `TheCommander-Setup.exe`. The VST3 goes to `C:\Program Files\Common Files\VST3\Umberfield Audio`, the app to
+  `C:\Program Files\Umberfield Audio`, with a Desktop shortcut if you want one.
+  A copy from before the Umberfield Audio folder is removed. The bare VST3 is in the download too.
 - **TheCommander-Mac** (from *Build Mac*): open `TheCommander-Mac.pkg`, for Intel and Apple Silicon, macOS 11 or later. It installs the VST3, the Audio
-  Unit (Logic, GarageBand), and the app in *Applications / uFx Audio* with a Desktop shortcut if you want one. It is not signed with an Apple developer account, so the first time macOS
+  Unit (Logic, GarageBand), and the app in *Applications / Umberfield Audio* with a Desktop shortcut if you want one. It is not signed with an Apple developer account, so the first time macOS
   blocks it: open *System Settings > Privacy & Security* and click *Open Anyway*.
-- **TheCommander-Linux** (from *Build*): unpack `TheCommander-Linux.tar.gz` and run `./install.sh`. The VST3 goes to `~/.vst3/uFx Audio`, the app to
+- **TheCommander-Linux** (from *Build*): unpack `TheCommander-Linux.tar.gz` and run `./install.sh`. The VST3 goes to `~/.vst3/Umberfield Audio`, the app to
   the applications menu, with a Desktop shortcut if you want one.
   `./install.sh --uninstall` removes it. Built on Ubuntu 24.04 (needs glibc 2.39 or later).
