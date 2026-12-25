@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(TheCommander VERSION 0.1.0 LANGUAGES C CXX)
+project(TheCommander VERSION 0.1.1 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -57,6 +57,10 @@ target_compile_definitions(TheCommander PUBLIC
 if(WIN32)
     target_compile_definitions(TheCommander PUBLIC JUCE_ASIO=1)
 endif()
+
+# the standalone program's own window: maximize button, and a corner grip that stops at the edges of the screen
+target_sources(TheCommander_Standalone PRIVATE Source/StandaloneApp.cpp)
+target_compile_definitions(TheCommander_Standalone PRIVATE JUCE_USE_CUSTOM_PLUGIN_STANDALONE_APP=1)
 
 target_link_libraries(TheCommander
     PRIVATE
