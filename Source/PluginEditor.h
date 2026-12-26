@@ -1,10 +1,13 @@
 #pragma once
 
 #include "PluginProcessor.h"
-#include "Look.h"
+#include "Engraved.h"
 #include "UserPresets.h"
 
-// The gain-reduction meter: a needle-style bar from 0 to -30 dB, with the input and output peaks beside it.
+// The panel, after the plugin's icon: a control desk with a row of lit ratio windows, set on the bridge of a ship.
+
+// The bridge's instruments: gain reduction on the engine telegraph in the middle, from 0 to -30 dB, with the input and
+// output peaks on a gauge at each side.
 class CommanderMeter : public juce::Component
 {
 public:
@@ -12,7 +15,11 @@ public:
     void paint (juce::Graphics&) override;
     void tick();
 private:
+    void drawBridge (juce::Graphics&);
+    void drawNeedle (juce::Graphics&, juce::Point<float> pivot, float angle, float length, float tail, float thick);
     TheCommanderProcessor& proc;
+    engraved::SharedFonts fonts;
+    engraved::Still bridge;
     float gr = 0.0f, inDb = -60.0f, outDb = -60.0f;
 };
 
@@ -35,12 +42,17 @@ private:
     void timerCallback() override;
     void setupKnob (Knob&, const juce::String& id, const juce::String& title, const juce::String& suffix);
     void syncRatio();
+    void drawStill (juce::Graphics&);
+    void drawHelm (juce::Graphics&, juce::Point<float> centre, float radius);
 
-    PedalLookAndFeel look { juce::Colour (0xffe0b040) };   // must stay the first member
+    engraved::Look look { { engraved::colour::mint, engraved::colour::steel,
+                            juce::Colour (0xff2f343a), engraved::colour::brass, 8, 0.05f } };   // black knobs with brass caps; must stay the first member
 
     TheCommanderProcessor& processor;
     juce::Component content;
-    static constexpr int baseW = 900, baseH = 520;
+    static constexpr int baseW = 900, baseH = 650;
+    engraved::Still scene;
+    juce::Typeface::Ptr nameFace;
 
     CommanderMeter meter;
     juce::ComboBox modeBox;

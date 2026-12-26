@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(TheCommander VERSION 0.1.2 LANGUAGES C CXX)
+project(TheCommander VERSION 0.2.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -45,7 +45,9 @@ target_sources(TheCommander PRIVATE
     Source/PluginEditor.cpp
     Source/PluginEditor.h
     Source/UserPresets.h
-    Source/Look.h
+    Source/Engraved.h
+    Source/EngravedFonts.h
+    Source/NameFont.h
     Source/dsp/CommanderDsp.h)
 
 target_compile_definitions(TheCommander PUBLIC
