@@ -1,5 +1,6 @@
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
+#include "bookends/BookendsStrip.h"
 
 using APF = juce::AudioParameterFloat;
 
@@ -39,7 +40,7 @@ TheCommanderProcessor::TheCommanderProcessor()
     : AudioProcessor (BusesProperties()
                           .withInput  ("Input",  juce::AudioChannelSet::stereo(), true)
                           .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
-      apvts (*this, nullptr, "STATE", createLayout())
+      apvts (*this, nullptr, "STATE", umberfield::Bookends::with (createLayout()))
 {
 }
 
@@ -72,12 +73,14 @@ cmdr::Params TheCommanderProcessor::readParams() const
 
 void TheCommanderProcessor::prepareToPlay (double sampleRate, int)
 {
+    bookends.prepare (sampleRate);
     comp.prepare (sampleRate);
     comp.update (readParams());
 }
 
 void TheCommanderProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
 {
+    const auto bookended = bookends.around (buffer);
     juce::ScopedNoDenormals noDenormals;
     const int n = buffer.getNumSamples(), nch = buffer.getNumChannels();
     if (n == 0 || nch == 0) return;
@@ -135,7 +138,7 @@ void TheCommanderProcessor::applyPreset (int index)
 {
     const auto& t = presetTable();
     if (! juce::isPositiveAndBelow (index, (int) t.size())) return;
-    for (auto* prm : getParameters())
+    for (auto* prm : umberfield::Bookends::others (getParameters()))
         if (auto* p = dynamic_cast<juce::RangedAudioParameter*> (prm))
             if (p->paramID != "output") p->setValueNotifyingHost (p->getDefaultValue());
     for (const auto& kv : t[(size_t) index].values)
@@ -143,7 +146,7 @@ void TheCommanderProcessor::applyPreset (int index)
             p->setValueNotifyingHost (p->convertTo0to1 (kv.second));
 }
 
-juce::AudioProcessorEditor* TheCommanderProcessor::createEditor() { return new TheCommanderEditor (*this); }
+juce::AudioProcessorEditor* TheCommanderProcessor::createEditor() { return umberfield::withBookends (new TheCommanderEditor (*this), apvts); }
 
 void TheCommanderProcessor::getStateInformation (juce::MemoryBlock& dest)
 {
@@ -152,6 +155,7 @@ void TheCommanderProcessor::getStateInformation (juce::MemoryBlock& dest)
 
 void TheCommanderProcessor::setStateInformation (const void* data, int size)
 {
+    bookends.off();   // songs from before Bookends open without it
     if (auto xml = getXmlFromBinary (data, size))
         if (xml->hasTagName (apvts.state.getType()))
             apvts.replaceState (juce::ValueTree::fromXml (*xml));
